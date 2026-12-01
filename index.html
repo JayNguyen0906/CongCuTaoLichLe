@@ -1043,7 +1043,7 @@
                 document.getElementById('displayDateRange').innerText = `(${s[2]}/${s[1]} - ${e[2]}/${e[1]}/${e[0]})`;
             }
 
-            // Render Schedule Table Rows using Sub-tables for perfect center alignment
+            // Render Schedule Table Rows using unified horizontal rows for perfect alignment
             const tbody = document.getElementById('posterTableBody');
             tbody.innerHTML = '';
 
@@ -1086,6 +1086,7 @@
                 tdDate.textContent = dayData.dateStr;
 
                 // Gộp 3 cột Giờ, Địa Điểm, Linh Mục thành 1 ô lớn (colSpan = 3) để đồng bộ chiều cao từng dòng
+                // Tỷ lệ khớp chính xác với tiêu đề: Giờ (11/65 = 16.92%), Địa Điểm (34/65 = 52.31%), Linh Mục (20/65 = 30.77%)
                 const tdCombined = document.createElement('td');
                 tdCombined.colSpan = 3;
                 tdCombined.style.border = '1.5px solid #C5A059';
@@ -1096,9 +1097,9 @@
                     tdCombined.innerHTML = `
                         <table class="sub-cell-table" style="table-layout: fixed;">
                             <tr>
-                                <td style="width: 16.17%; font-style:italic; color:#64748b;">Không có Lễ</td>
-                                <td style="width: 55.88%; border-left: 1.5px solid #C5A059 !important; border-right: 1.5px solid #C5A059 !important; font-style:italic; color:#64748b;">-</td>
-                                <td style="width: 27.95%; font-style:italic; color:#64748b;">-</td>
+                                <td style="width: 16.92%; font-style:italic; color:#64748b;">Không có Lễ</td>
+                                <td style="width: 52.31%; border-left: 1.5px solid #C5A059 !important; border-right: 1.5px solid #C5A059 !important; font-style:italic; color:#64748b;">-</td>
+                                <td style="width: 30.77%; font-style:italic; color:#64748b;">-</td>
                             </tr>
                         </table>`;
                 } else {
@@ -1120,9 +1121,9 @@
                 
                         combinedRows += `
                             <tr>
-                                <td style="width: 16.17%; color:#c2410c; font-weight:bold;">${escapeHtml(evt.time)}</td>
-                                <td style="width: 55.88%; color:#1e293b; font-weight:bold; border-left: 1.5px solid #C5A059 !important; border-right: 1.5px solid #C5A059 !important; word-break: break-word;">${escapeHtml(evt.location)}</td>
-                                <td style="width: 27.95%; color:${priestColor}; font-weight:bold;">${escapeHtml(evt.priest)}</td>
+                                <td style="width: 16.92%; color:#c2410c; font-weight:bold;">${escapeHtml(evt.time)}</td>
+                                <td style="width: 52.31%; color:#1e293b; font-weight:bold; border-left: 1.5px solid #C5A059 !important; border-right: 1.5px solid #C5A059 !important; word-break: break-word;">${escapeHtml(evt.location)}</td>
+                                <td style="width: 30.77%; color:${priestColor}; font-weight:bold;">${escapeHtml(evt.priest)}</td>
                             </tr>
                         `;
                     });
