@@ -308,11 +308,11 @@
                             <table class="schedule-table">
                                 <thead>
                                     <tr>
-                                        <th style="width: 25%;" class="text-center">Thứ</th>
-                                        <th style="width: 13%;" class="text-center">Ngày</th>
-                                        <th style="width: 14%;" class="text-center">Giờ</th>
-                                        <th style="width: 26%;" class="text-center">Địa Điểm</th>
-                                        <th style="width: 22%;" class="text-center">Linh Mục</th>
+                                        <th style="width: 24%;" class="text-center">Thứ</th>
+                                        <th style="width: 11%;" class="text-center">Ngày</th>
+                                        <th style="width: 11%;" class="text-center">Giờ</th>
+                                        <th style="width: 34%;" class="text-center">Địa Điểm</th>
+                                        <th style="width: 20%;" class="text-center">Linh Mục</th>
                                     </tr>
                                 </thead>
                                 <tbody id="posterTableBody" class="font-sans text-xs">
@@ -1085,61 +1085,55 @@
                 tdDate.style.fontSize = '12px';
                 tdDate.textContent = dayData.dateStr;
 
-                // TD 3: Time Column
-                const tdTime = document.createElement('td');
-                tdTime.style.border = '1.5px solid #C5A059';
-                tdTime.style.backgroundColor = bgColor;
-
-                // TD 4: Location Column
-                const tdLoc = document.createElement('td');
-                tdLoc.style.border = '1.5px solid #C5A059';
-                tdLoc.style.backgroundColor = bgColor;
-
-                // TD 5: Priest Column
-                const tdPriest = document.createElement('td');
-                tdPriest.style.border = '1.5px solid #C5A059';
-                tdPriest.style.backgroundColor = bgColor;
-
+                // Gộp 3 cột Giờ, Địa Điểm, Linh Mục thành 1 ô lớn (colSpan = 3) để đồng bộ chiều cao từng dòng
+                const tdCombined = document.createElement('td');
+                tdCombined.colSpan = 3;
+                tdCombined.style.border = '1.5px solid #C5A059';
+                tdCombined.style.backgroundColor = bgColor;
+                tdCombined.style.padding = '0';
+                
                 if (count === 0) {
-                    tdTime.innerHTML = `<div style="padding:10px; font-style:italic; color:#64748b; text-align:center;">Không có Lễ</div>`;
-                    tdLoc.innerHTML = `<div style="padding:10px; font-style:italic; color:#64748b; text-align:center;">-</div>`;
-                    tdPriest.innerHTML = `<div style="padding:10px; font-style:italic; color:#64748b; text-align:center;">-</div>`;
+                    tdCombined.innerHTML = `
+                        <table class="sub-cell-table" style="table-layout: fixed;">
+                            <tr>
+                                <td style="width: 16.17%; font-style:italic; color:#64748b;">Không có Lễ</td>
+                                <td style="width: 55.88%; border-left: 1.5px solid #C5A059 !important; border-right: 1.5px solid #C5A059 !important; font-style:italic; color:#64748b;">-</td>
+                                <td style="width: 27.95%; font-style:italic; color:#64748b;">-</td>
+                            </tr>
+                        </table>`;
                 } else {
-                    let subTimeRows = '';
-                    let subLocRows = '';
-                    let subPriestRows = '';
-
+                    let combinedRows = '';
+                
                     events.forEach((evt) => {
-                        // Color styling for Priests
                         let priestColor = '#0C2340';
                         if (evt.priest === 'Cha Giuse') {
-                            priestColor = '#dc2626'; // Red
+                            priestColor = '#dc2626';
                         } else if (evt.priest === 'Cha Phêrô') {
-                            priestColor = '#1d4ed8'; // Blue
+                            priestColor = '#1d4ed8';
                         } else if (evt.priest === 'Cha Giuse & Cha Phêrô') {
-                            priestColor = '#7e22ce'; // Purple
+                            priestColor = '#7e22ce';
                         } else if (evt.priest === 'ĐỒNG TẾ' || evt.priest === 'Đồng tế') {
-                            priestColor = '#b91c1c'; // Dark red
+                            priestColor = '#b91c1c';
                         } else if (evt.priest === 'Cha Khách') {
-                            priestColor = '#047857'; // Dark green
+                            priestColor = '#047857';
                         }
-
-                        subTimeRows += `<tr><td style="color:#c2410c; font-weight:bold;">${escapeHtml(evt.time)}</td></tr>`;
-                        subLocRows += `<tr><td style="color:#1e293b; font-weight:bold;">${escapeHtml(evt.location)}</td></tr>`;
-                        subPriestRows += `<tr><td style="color:${priestColor}; font-weight:bold;">${escapeHtml(evt.priest)}</td></tr>`;
+                
+                        combinedRows += `
+                            <tr>
+                                <td style="width: 16.17%; color:#c2410c; font-weight:bold;">${escapeHtml(evt.time)}</td>
+                                <td style="width: 55.88%; color:#1e293b; font-weight:bold; border-left: 1.5px solid #C5A059 !important; border-right: 1.5px solid #C5A059 !important; word-break: break-word;">${escapeHtml(evt.location)}</td>
+                                <td style="width: 27.95%; color:${priestColor}; font-weight:bold;">${escapeHtml(evt.priest)}</td>
+                            </tr>
+                        `;
                     });
-
-                    tdTime.innerHTML = `<table class="sub-cell-table">${subTimeRows}</table>`;
-                    tdLoc.innerHTML = `<table class="sub-cell-table">${subLocRows}</table>`;
-                    tdPriest.innerHTML = `<table class="sub-cell-table">${subPriestRows}</table>`;
+                
+                    tdCombined.innerHTML = `<table class="sub-cell-table" style="table-layout: fixed;">${combinedRows}</table>`;
                 }
-
+                
                 tr.appendChild(tdDay);
                 tr.appendChild(tdDate);
-                tr.appendChild(tdTime);
-                tr.appendChild(tdLoc);
-                tr.appendChild(tdPriest);
-
+                tr.appendChild(tdCombined);
+                
                 tbody.appendChild(tr);
             });
         }
